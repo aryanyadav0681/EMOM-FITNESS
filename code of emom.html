@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMOM Fitness Jakkur | Futuristic 3D Gym &amp; Performance Club</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emom: {
+                            black: '#050505',
+                            charcoal: '#0d0d0f',
+                            lime: '#7CFF3B',
+                            gold: '#7CFF3B',
+                            goldMuted: '#5acc29',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Base Theme */
+        * {
+            box-sizing: border-box;
+        }
+        html, body {
+            background-color: #050505;
+            color: #f3f4f6;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #26262a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7CFF3B;
+        }
+
+        /* Fixed Cutscene Background Engine */
+        #cutscene-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            background-color: #050505;
+            pointer-events: none;
+        }
+        @keyframes kenBurnsZoom {
+            0% { transform: scale(1.06) translate3d(0, 0, 0); }
+            100% { transform: scale(1.0) translate3d(-0.6%, -0.6%, 0); }
+        }
+        .cutscene-slide {
+            position: absolute;
+            inset: -4%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.08);
+            transition: opacity 1.15s ease-in-out, transform 6.5s ease-out;
+            filter: saturate(0.75) contrast(1.12) brightness(0.82);
+        }
+        .cutscene-slide.active {
+            opacity: 0.72;
+            animation: kenBurnsZoom 14s ease-out forwards;
+        }
+        /* Subtle cinematic dark vignette + very light translucent EMOM green layer + film grain */
+        .cutscene-vignette {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(135deg, rgba(124, 255, 59, 0.045) 0%, rgba(124, 255, 59, 0.025) 50%, rgba(124, 255, 59, 0.05) 100%),
+                radial-gradient(circle at 80% 25%, rgba(124, 255, 59, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 50% 45%, rgba(5, 5, 5, 0.28) 0%, rgba(5, 5, 5, 0.76) 100%),
+                linear-gradient(to bottom, rgba(5, 5, 5, 0.72) 0%, rgba(5, 5, 5, 0.34) 45%, rgba(5, 5, 5, 0.8) 100%);
+        }
+        .cutscene-grain {
+            position: absolute;
+            inset: 0;
+            opacity: 0.025;
+            background-image: radial-gradient(#ffffff 0.6px, transparent 0.6px);
+            background-size: 4px 4px;
+        }
+
+        /* Glassmorphic Panels */
+        .glass-panel {
+            background: rgba(13, 13, 15, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-panel-lime {
+            background: rgba(13, 13, 15, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(124, 255, 59, 0.22);
+        }
+        .glass-panel-gold {
+            background: rgba(13, 13, 15, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(124, 255, 59, 0.34);
+        }
+
+        /* 3D Tilt Card Effect */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+            will-change: transform;
+        }
+        .tilt-inner {
+            transform: translateZ(18px);
+        }
+
+        /* Navigation Active Pill */
+        .nav-tab.active-tab {
+            background: rgba(124, 255, 59, 0.14);
+            border-color: rgba(124, 255, 59, 0.45);
+            color: #ffffff;
+        }
+
+        /* Details/Summary Reset */
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* Smooth Fade In */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.7s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-emom-black text-gray-100 antialiased selection:bg-emom-gold/30 selection:text-white">
+
+    <!-- Fixed Scroll-Triggered Cutscene Background -->
+    <div id="cutscene-bg" aria-hidden="true">
+        <!-- Scene 0: Moody gym arrival & heavy barbell -->
+        <div class="cutscene-slide active" data-scene="0" style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=90');"></div>
+        <!-- Scene 1: Strength & dumbbell bay -->
+        <div class="cutscene-slide" data-scene="1" style="background-image: url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1920&q=90');"></div>
+        <!-- Scene 2: Heavy deadlift / power floor -->
+        <div class="cutscene-slide" data-scene="2" style="background-image: url('https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=1920&q=90');"></div>
+        <!-- Scene 3: Olympic rack & dark architectural gym -->
+        <div class="cutscene-slide" data-scene="3" style="background-image: url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1920&q=90');"></div>
+        <!-- Scene 4: Focused 1-on-1 personal coaching -->
+        <div class="cutscene-slide" data-scene="4" style="background-image: url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1920&q=90');"></div>
+        <!-- Scene 5: High-intensity conditioning & combat -->
+        <div class="cutscene-slide" data-scene="5" style="background-image: url('https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1920&q=90');"></div>
+        <div class="cutscene-vignette"></div>
+        <div class="cutscene-grain"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-emom-black/75 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <button onclick="openAdminModal()" title="Admin Portal" aria-label="EMOM Fitness - Open Admin Portal" class="flex items-center gap-3 group focus:outline-none">
+                <svg class="w-9 h-9" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 18L50 46L78 18H63L50 31L37 18H22Z" fill="#e5e7eb"/>
+                    <path d="M12 28L40 56L12 84V69L25 56L12 43V28Z" fill="#e5e7eb"/>
+                    <path d="M88 28L60 56L88 84V69L75 56L88 43V28Z" fill="#e5e7eb"/>
+                    <path d="M22 88L50 60L78 88H63L50 75L37 88H22Z" fill="#7CFF3B"/>
+                </svg>
+                <div class="text-left leading-none">
+                    <span class="block font-display font-bold text-xl tracking-[0.18em] text-white group-hover:text-emom-gold transition-colors">EMOM</span>
+                    <span class="block text-[9px] tracking-[0.42em] text-gray-400 mt-0.5">FITNESS</span>
+                </div>
+            </button>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-1.5">
+                <button onclick="switchTab('home')" data-tab="home" class="nav-tab active-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-transparent text-gray-300 hover:text-white transition-all">Home</button>
+                <button onclick="switchTab('amenities')" data-tab="amenities" class="nav-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-transparent text-gray-300 hover:text-white transition-all">Amenities</button>
+                <button onclick="switchTab('memberships')" data-tab="memberships" class="nav-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-transparent text-gray-300 hover:text-white transition-all">Memberships</button>
+                <button onclick="switchTab('pt')" data-tab="pt" class="nav-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-transparent text-gray-300 hover:text-white transition-all">Personal Training</button>
+                <button onclick="switchTab('home-pt')" data-tab="home-pt" class="nav-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-transparent text-gray-300 hover:text-white transition-all">Home PT</button>
+                <button onclick="switchTab('ai')" data-tab="ai" class="nav-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-transparent text-gray-300 hover:text-white transition-all">
+                    <i class="fa-solid fa-bolt text-emom-lime mr-1"></i> EMOM AI
+                </button>
+                <button onclick="switchTab('location')" data-tab="location" class="nav-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-transparent text-gray-300 hover:text-white transition-all">Location &amp; FAQ</button>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="https://wa.me/918618664008?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20EMOM%20Fitness%20Jakkur." target="_blank" rel="noopener noreferrer"
+                   class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emom-gold text-black text-xs font-bold uppercase tracking-wider hover:bg-white transition-all">
+                    Join Now
+                </a>
+                <!-- Mobile Menu Toggle -->
+                <button onclick="toggleMobileMenu()" aria-label="Toggle Menu"
+                        class="lg:hidden w-9 h-9 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-gray-200 hover:text-white">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-emom-black/95 backdrop-blur-2xl px-4 py-4 space-y-2">
+            <button onclick="switchTab('home'); toggleMobileMenu();" data-tab="home" class="nav-tab active-tab w-full text-left px-4 py-3 rounded-xl text-sm font-semibold uppercase tracking-wider border border-transparent">Home</button>
+            <button onclick="switchTab('amenities'); toggleMobileMenu();" data-tab="amenities" class="nav-tab w-full text-left px-4 py-3 rounded-xl text-sm font-semibold uppercase tracking-wider border border-transparent">Amenities</button>
+            <button onclick="switchTab('memberships'); toggleMobileMenu();" data-tab="memberships" class="nav-tab w-full text-left px-4 py-3 rounded-xl text-sm font-semibold uppercase tracking-wider border border-transparent">Memberships</button>
+            <button onclick="switchTab('pt'); toggleMobileMenu();" data-tab="pt" class="nav-tab w-full text-left px-4 py-3 rounded-xl text-sm font-semibold uppercase tracking-wider border border-transparent">Personal Training</button>
+            <button onclick="switchTab('home-pt'); toggleMobileMenu();" data-tab="home-pt" class="nav-tab w-full text-left px-4 py-3 rounded-xl text-sm font-semibold uppercase tracking-wider border border-transparent">Home PT</button>
+            <button onclick="switchTab('ai'); toggleMobileMenu();" data-tab="ai" class="nav-tab w-full text-left px-4 py-3 rounded-xl text-sm font-semibold uppercase tracking-wider border border-transparent"><i class="fa-solid fa-bolt text-emom-lime mr-2"></i>EMOM AI</button>
+            <button onclick="switchTab('location'); toggleMobileMenu();" data-tab="location" class="nav-tab w-full text-left px-4 py-3 rounded-xl text-sm font-semibold uppercase tracking-wider border border-transparent">Location &amp; FAQ</button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 pt-16 sm:pt-20">
+
+        <!-- ================= SECTION 1: HERO (SCENE 0) ================= -->
+        <section id="tab-home" data-scene-target="0" class="relative min-h-[calc(100vh-5rem)] flex items-center overflow-hidden">
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+                <div class="max-w-2xl">
+                    <!-- Bold Kinetic Headline -->
+                    <h1 class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.03] text-white mb-6">
+                        ENGINEER YOUR<br>
+                        <span class="text-emom-gold">PEAK</span> PERFORMANCE.
+                    </h1>
+                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-xl mb-8">
+                        Welcome to <strong class="text-white">EMOM Fitness Jakkur</strong>—Bengaluru's high-performance training sanctuary built for strength, conditioning, and precision transformations.
+                    </p>
+
+                    <!-- Primary CTAs -->
+                    <div class="flex flex-wrap items-center gap-4">
+                        <button onclick="switchTab('memberships')" class="px-7 py-3.5 rounded-full bg-emom-gold text-black font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-white transition-all shadow-lg shadow-emom-gold/20">
+                            Explore Memberships
+                        </button>
+                        <button onclick="switchTab('pt')" class="px-7 py-3.5 rounded-full border border-white/25 bg-white/5 text-white font-semibold text-xs sm:text-sm uppercase tracking-wider hover:border-emom-gold hover:text-emom-gold transition-all">
+                            Personal Training
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 2: GYM AMENITIES (SCENE 1) ================= -->
+        <section id="tab-amenities" data-scene-target="1" class="relative py-24 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-emom-lime/10 border border-emom-lime/30 text-emom-lime text-xs font-bold uppercase tracking-widest mb-4">
+                        Facility
+                    </span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-white mb-4">Gym Amenities</h2>
+                    <p class="text-gray-400 text-base">Designed for uninterrupted focus, biomechanically superior lifting, and total recovery.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="tilt-card glass-panel rounded-3xl p-7 border border-white/10">
+                        <div class="tilt-inner">
+                            <span class="w-12 h-12 rounded-2xl bg-emom-gold/15 border border-emom-gold/30 flex items-center justify-center text-emom-gold mb-5"><i class="fa-solid fa-dumbbell text-lg"></i></span>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Strength &amp; Free Weights</h3>
+                            <p class="text-sm text-gray-400">Heavy-duty racks, Olympic barbells, calibrated plates, and full dumbbell bays.</p>
+                        </div>
+                    </div>
+                    <div class="tilt-card glass-panel rounded-3xl p-7 border border-white/10">
+                        <div class="tilt-inner">
+                            <span class="w-12 h-12 rounded-2xl bg-emom-lime/15 border border-emom-lime/30 flex items-center justify-center text-emom-lime mb-5"><i class="fa-solid fa-heart-pulse text-lg"></i></span>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Cardio &amp; Conditioning</h3>
+                            <p class="text-sm text-gray-400">High-performance treadmills, rowing ergs, assault bikes, and functional turf space.</p>
+                        </div>
+                    </div>
+                    <div class="tilt-card glass-panel rounded-3xl p-7 border border-white/10">
+                        <div class="tilt-inner">
+                            <span class="w-12 h-12 rounded-2xl bg-emom-gold/15 border border-emom-gold/30 flex items-center justify-center text-emom-gold mb-5"><i class="fa-solid fa-people-group text-lg"></i></span>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Group Studio</h3>
+                            <p class="text-sm text-gray-400">Dedicated acoustics and sprung flooring for Dance, Yoga, Boxing, HIIT, and Burn.</p>
+                        </div>
+                    </div>
+                    <div class="tilt-card glass-panel rounded-3xl p-7 border border-white/10">
+                        <div class="tilt-inner">
+                            <span class="w-12 h-12 rounded-2xl bg-emom-lime/15 border border-emom-lime/30 flex items-center justify-center text-emom-lime mb-5"><i class="fa-solid fa-shower text-lg"></i></span>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Lockers &amp; Showers</h3>
+                            <p class="text-sm text-gray-400">Clean, well-maintained changing rooms with secure lockers and shower facilities.</p>
+                        </div>
+                    </div>
+                    <div class="tilt-card glass-panel rounded-3xl p-7 border border-white/10">
+                        <div class="tilt-inner">
+                            <span class="w-12 h-12 rounded-2xl bg-emom-gold/15 border border-emom-gold/30 flex items-center justify-center text-emom-gold mb-5"><i class="fa-solid fa-square-parking text-lg"></i></span>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Dedicated Parking</h3>
+                            <p class="text-sm text-gray-400">Hassle-free parking for two-wheelers and four-wheelers right outside our Jakkur club.</p>
+                        </div>
+                    </div>
+                    <div class="tilt-card glass-panel rounded-3xl p-7 border border-white/10">
+                        <div class="tilt-inner">
+                            <span class="w-12 h-12 rounded-2xl bg-emom-lime/15 border border-emom-lime/30 flex items-center justify-center text-emom-lime mb-5"><i class="fa-solid fa-wind text-lg"></i></span>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Climate Controlled</h3>
+                            <p class="text-sm text-gray-400">Full air conditioning and ventilation engineered for high-intensity training sessions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: CULT PASS ELITE MEMBERSHIPS (SCENE 2) ================= -->
+        <section id="tab-memberships" data-scene-target="2" class="relative py-24 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-emom-gold/10 border border-emom-gold/30 text-emom-gold text-xs font-bold uppercase tracking-widest mb-4">
+                        Memberships
+                    </span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-white mb-4">Cult Pass Elite Memberships</h2>
+                    <p class="text-gray-400 text-base">
+                        Flexible multi-month access engineered for consistency, travel sessions, and unlimited group training.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-20">
+                    <!-- PLAN 1: 12 MONTHS -->
+                    <div class="tilt-card glass-panel rounded-3xl p-8 flex flex-col justify-between hover:border-emom-gold/40 transition-all">
+                        <div class="tilt-inner">
+                            <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">Cult Pass Elite</p>
+                            <h3 class="font-display text-2xl font-bold text-white mb-5">Cult Pass Elite – 12 Months</h3>
+                            <div class="flex items-baseline gap-3 mb-6 pb-6 border-b border-white/10">
+                                <span class="font-display text-4xl font-bold text-white">₹15,500</span>
+                                <span class="text-sm text-gray-500 line-through">₹16,450</span>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-gray-300 mb-8">
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>14.5 Months Total Membership</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>FREE 2.5 Months Membership Extension</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>30 Days Pause Facility</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>FREE Kickstart Onboarding Pack</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>2 Personal Training Sessions</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>Access to 30 Sessions in Other Cities</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>15% OFF on Cult Activewear</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>Unlimited Group Classes</span></li>
+                            </ul>
+                        </div>
+                        <a href="https://wa.me/918618664008?text=Hello%2C%20I%20am%20interested%20in%20your%20Cult%20Pass%20Elite%20%E2%80%93%2012%20Months.%20Please%20share%20more%20details%20about%20the%20membership."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3.5 rounded-xl border border-emom-gold/50 text-emom-gold font-bold text-xs uppercase tracking-widest text-center hover:bg-emom-gold hover:text-black transition-all">
+                            Enquire Now
+                        </a>
+                    </div>
+
+                    <!-- PLAN 2: 6 MONTHS -->
+                    <div class="tilt-card glass-panel-gold rounded-3xl p-8 flex flex-col justify-between relative shadow-2xl">
+                        <span class="absolute -top-3.5 left-8 px-3.5 py-1 rounded-full bg-emom-gold text-black text-[10px] font-bold uppercase tracking-widest">
+                            Most Popular
+                        </span>
+                        <div class="tilt-inner">
+                            <p class="text-xs font-semibold uppercase tracking-widest text-emom-gold mb-2">Cult Pass Elite</p>
+                            <h3 class="font-display text-2xl font-bold text-white mb-5">Cult Pass Elite – 6 Months</h3>
+                            <div class="flex items-baseline gap-3 mb-6 pb-6 border-b border-white/10">
+                                <span class="font-display text-4xl font-bold text-white">₹12,800</span>
+                                <span class="text-sm text-gray-500 line-through">₹13,450</span>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-gray-300 mb-8">
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>7.5 Months Total Membership</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>FREE 1.5 Months Membership Extension</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>15 Days Pause Facility</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>FREE Kickstart Onboarding Pack</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>2 Personal Training Sessions</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>Access to 15 Sessions in Other Cities</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>15% OFF on Cult Activewear</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>Unlimited Group Classes</span></li>
+                            </ul>
+                        </div>
+                        <a href="https://wa.me/918618664008?text=Hello%2C%20I%20am%20interested%20in%20your%20Cult%20Pass%20Elite%20%E2%80%93%206%20Months.%20Please%20share%20more%20details%20about%20the%20membership."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3.5 rounded-xl bg-emom-gold text-black font-bold text-xs uppercase tracking-widest text-center hover:bg-white transition-all">
+                            Enquire Now
+                        </a>
+                    </div>
+
+                    <!-- PLAN 3: 3 MONTHS -->
+                    <div class="tilt-card glass-panel rounded-3xl p-8 flex flex-col justify-between hover:border-emom-gold/40 transition-all">
+                        <div class="tilt-inner">
+                            <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">Cult Pass Elite</p>
+                            <h3 class="font-display text-2xl font-bold text-white mb-5">Cult Pass Elite – 3 Months</h3>
+                            <div class="flex items-baseline gap-3 mb-6 pb-6 border-b border-white/10">
+                                <span class="font-display text-4xl font-bold text-white">₹9,350</span>
+                                <span class="text-sm text-gray-500 line-through">₹9,950</span>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-gray-300 mb-8">
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>4 Months Total Membership</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>FREE 1 Month Membership Extension</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>5 Days Pause Facility</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>FREE Kickstart Onboarding Pack</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>2 Personal Training Sessions</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>Access to 12 Sessions in Other Cities</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>15% OFF on Cult Activewear</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>Unlimited Group Classes</span></li>
+                            </ul>
+                        </div>
+                        <a href="https://wa.me/918618664008?text=Hello%2C%20I%20am%20interested%20in%20your%20Cult%20Pass%20Elite%20%E2%80%93%203%20Months.%20Please%20share%20more%20details%20about%20the%20membership."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3.5 rounded-xl border border-emom-gold/50 text-emom-gold font-bold text-xs uppercase tracking-widest text-center hover:bg-emom-gold hover:text-black transition-all">
+                            Enquire Now
+                        </a>
+                    </div>
+                </div>
+
+                <!-- GROUP FITNESS CLASSES -->
+                <div class="glass-panel rounded-3xl p-8 sm:p-10 border border-white/10">
+                    <div class="text-center max-w-2xl mx-auto mb-8">
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">Unlimited Group Fitness Classes</h3>
+                        <p class="text-sm text-gray-400">
+                            Every Cult Pass Elite membership includes unlimited access to our studio formats.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 text-center">
+                            <i class="fa-solid fa-music text-emom-gold text-xl mb-2"></i>
+                            <p class="text-sm font-semibold text-white">Dance</p>
+                        </div>
+                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 text-center">
+                            <i class="fa-solid fa-spa text-emom-gold text-xl mb-2"></i>
+                            <p class="text-sm font-semibold text-white">Yoga</p>
+                        </div>
+                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 text-center">
+                            <i class="fa-solid fa-hand-fist text-emom-gold text-xl mb-2"></i>
+                            <p class="text-sm font-semibold text-white">Boxing</p>
+                        </div>
+                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 text-center">
+                            <i class="fa-solid fa-bolt text-emom-gold text-xl mb-2"></i>
+                            <p class="text-sm font-semibold text-white">HIIT</p>
+                        </div>
+                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 text-center">
+                            <i class="fa-solid fa-dumbbell text-emom-gold text-xl mb-2"></i>
+                            <p class="text-sm font-semibold text-white">Strength &amp; Conditioning</p>
+                        </div>
+                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 text-center">
+                            <i class="fa-solid fa-fire text-emom-gold text-xl mb-2"></i>
+                            <p class="text-sm font-semibold text-white">Burn</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3.5: PERSONAL TRAINING PACKAGES ================= -->
+        <section id="tab-pt" data-scene-target="4" class="relative py-24 border-t border-white/5">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-emom-gold/10 border border-emom-gold/30 text-emom-gold text-xs font-bold uppercase tracking-widest mb-4">
+                        1-on-1 Coaching
+                    </span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-white mb-4">Personal Training Packages</h2>
+                    <p class="text-gray-400 text-base">
+                        Dedicated coaching packages separate from Cult Pass Elite onboarding sessions—built for measurable strength and accountability.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                    <!-- PACKAGE 1: MONTHLY PERSONAL TRAINING -->
+                    <div class="tilt-card glass-panel rounded-3xl p-8 flex flex-col justify-between hover:border-emom-gold/40 transition-all">
+                        <div class="tilt-inner">
+                            <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">Personal Training</p>
+                            <h3 class="font-display text-2xl font-bold text-white mb-6">Monthly Personal Training</h3>
+                            <div class="flex items-baseline gap-2 mb-6 pb-6 border-b border-white/10">
+                                <span class="font-display text-4xl font-bold text-white">₹15,000</span>
+                                <span class="text-sm text-gray-400">/month</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>4 Sessions Per Week</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>16 Sessions Per Month</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>Personalised Training</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>Professional Guidance</span></li>
+                            </ul>
+                        </div>
+                        <a href="https://wa.me/918618664008?text=Hello%2C%20I%20am%20interested%20in%20your%20Monthly%20Personal%20Training.%20Please%20share%20more%20details%20about%20the%20membership."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3.5 rounded-xl border border-emom-gold/50 text-emom-gold font-bold text-xs uppercase tracking-widest text-center hover:bg-emom-gold hover:text-black transition-all">
+                            Enquire Now
+                        </a>
+                    </div>
+
+                    <!-- PACKAGE 2: 3-MONTH PERSONAL TRAINING -->
+                    <div class="tilt-card glass-panel-gold rounded-3xl p-8 flex flex-col justify-between relative shadow-2xl">
+                        <span class="absolute -top-3.5 left-8 px-3.5 py-1 rounded-full bg-emom-gold text-black text-[10px] font-bold uppercase tracking-widest">
+                            Recommended Transformation
+                        </span>
+                        <div class="tilt-inner">
+                            <p class="text-xs font-semibold uppercase tracking-widest text-emom-gold mb-2">Personal Training</p>
+                            <h3 class="font-display text-2xl font-bold text-white mb-6">3-Month Personal Training</h3>
+                            <div class="flex items-baseline gap-2 mb-6 pb-6 border-b border-white/10">
+                                <span class="font-display text-4xl font-bold text-white">₹35,000</span>
+                                <span class="text-sm text-gray-400">for 3 Months</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>16 Sessions Per Month</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>48 Total Sessions Across 3 Months</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>Personalised Training</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>Consistent Progress Monitoring</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>Professional Guidance</span></li>
+                            </ul>
+                        </div>
+                        <a href="https://wa.me/918618664008?text=Hello%2C%20I%20am%20interested%20in%20your%203-Month%20Personal%20Training.%20Please%20share%20more%20details%20about%20the%20membership."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3.5 rounded-xl bg-emom-gold text-black font-bold text-xs uppercase tracking-widest text-center hover:bg-white transition-all">
+                            Enquire Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3.6: HOME PERSONAL TRAINING ================= -->
+        <section id="tab-home-pt" data-scene-target="4" class="relative py-24 border-t border-white/5">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-emom-lime/10 border border-emom-lime/30 text-emom-lime text-xs font-bold uppercase tracking-widest mb-4">
+                        At-Home Coaching
+                    </span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-white mb-4">Home Personal Training</h2>
+                    <p class="text-gray-400 text-base">
+                        Certified EMOM coaching delivered straight to your doorstep or residential society—built for convenience, consistency, and results.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                    <!-- PLAN 1: ONE-ON-ONE HOME PT -->
+                    <div class="tilt-card glass-panel-gold rounded-3xl p-8 flex flex-col justify-between relative shadow-2xl">
+                        <span class="absolute -top-3.5 left-8 px-3.5 py-1 rounded-full bg-emom-gold text-black text-[10px] font-bold uppercase tracking-widest">
+                            1-on-1 At Home
+                        </span>
+                        <div class="tilt-inner">
+                            <p class="text-xs font-semibold uppercase tracking-widest text-emom-gold mb-2">Home Personal Training</p>
+                            <h3 class="font-display text-2xl font-bold text-white mb-6">One-on-One Home PT</h3>
+                            <div class="flex items-baseline gap-2 mb-6 pb-6 border-b border-white/10">
+                                <span class="font-display text-4xl font-bold text-white">₹15,000</span>
+                                <span class="text-sm text-gray-400">/month</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>4 Sessions Per Week</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>Dedicated 1-on-1 Coaching at Your Home</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>Personalised Training &amp; Progress Tracking</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>Professional Guidance</span></li>
+                            </ul>
+                        </div>
+                        <a href="https://wa.me/918130409872?text=Hello%2C%20I%20am%20interested%20in%20your%20One-on-One%20Home%20PT%20(%E2%82%B915%2C000%2Fmonth%2C%204%20sessions%2Fweek).%20Please%20share%20more%20details."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3.5 rounded-xl bg-emom-gold text-black font-bold text-xs uppercase tracking-widest text-center hover:bg-white transition-all">
+                            Enquire Now
+                        </a>
+                    </div>
+
+                    <!-- PLAN 2: GROUP CLASSES IN SOCIETY -->
+                    <div class="tilt-card glass-panel rounded-3xl p-8 flex flex-col justify-between hover:border-emom-gold/40 transition-all">
+                        <div class="tilt-inner">
+                            <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-2">Home Personal Training</p>
+                            <h3 class="font-display text-2xl font-bold text-white mb-6">Group Classes in Society</h3>
+                            <div class="flex items-baseline gap-2 mb-6 pb-6 border-b border-white/10">
+                                <span class="font-display text-4xl font-bold text-white">₹6,000</span>
+                                <span class="text-sm text-gray-400">/head</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>4 Sessions Per Week</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>Structured Group Workouts in Your Society</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>High-Energy Community Training</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emom-gold mt-1"></i> <span>Professional Guidance</span></li>
+                            </ul>
+                        </div>
+                        <a href="https://wa.me/918130409872?text=Hello%2C%20I%20am%20interested%20in%20your%20Group%20Classes%20in%20Society%20(%E2%82%B96%2C000%2Fhead%2C%204%20sessions%2Fweek).%20Please%20share%20more%20details."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3.5 rounded-xl border border-emom-gold/50 text-emom-gold font-bold text-xs uppercase tracking-widest text-center hover:bg-emom-gold hover:text-black transition-all">
+                            Enquire Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 5: EMOM AI (SCENE 4) ================= -->
+        <section id="tab-ai" data-scene-target="4" class="relative py-24 border-t border-white/5">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-emom-lime/10 border border-emom-lime/30 text-emom-lime text-xs font-bold uppercase tracking-widest mb-4">
+                        Smart Utility
+                    </span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-white mb-4">EMOM AI</h2>
+                    <p class="text-gray-400 text-base">
+                        Enter your four core metrics below, then customise with optional personalisation for a safe, balanced nutrition and training estimate.
+                    </p>
+                </div>
+
+                <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-white/10">
+                    <form id="ai-form" onsubmit="calculateEmomAI(event)" class="space-y-8">
+                        <!-- STEP 1-4: FOUR MAIN USER INPUTS -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- 1. CURRENT WEIGHT -->
+                            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5">
+                                <label for="ai-weight" class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emom-lime mb-3">
+                                    <span>1. Current Weight (KG)</span>
+                                    <span class="text-[10px] text-gray-400 font-normal">Required</span>
+                                </label>
+                                <input type="number" id="ai-weight" required min="25" max="250" step="0.1" value="72" oninput="syncWeightGoal()"
+                                       class="w-full px-4 py-3.5 rounded-xl bg-black/60 border border-white/15 text-white text-lg font-semibold focus:outline-none focus:border-emom-lime">
+                                <p class="text-[11px] text-gray-500 mt-2">Enter your current body weight in kilograms (25–250 kg).</p>
+                            </div>
+
+                            <!-- 2. HEIGHT (CM or FT/IN) -->
+                            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5">
+                                <div class="flex items-center justify-between mb-3">
+                                    <label class="text-xs font-bold uppercase tracking-wider text-emom-lime">2. Height</label>
+                                    <div class="inline-flex rounded-lg bg-black/60 border border-white/15 p-0.5 text-[10px] font-bold uppercase">
+                                        <button type="button" id="unit-cm-btn" onclick="setHeightUnit('cm')" class="px-2.5 py-1 rounded-md bg-emom-lime text-black transition-all">CM</button>
+                                        <button type="button" id="unit-ft-btn" onclick="setHeightUnit('ft')" class="px-2.5 py-1 rounded-md text-gray-400 hover:text-white transition-all">FT / IN</button>
+                                    </div>
+                                </div>
+                                <div id="height-cm-wrap">
+                                    <input type="number" id="ai-height-cm" min="100" max="240" step="0.1" value="175" oninput="syncHeightFromCm()"
+                                           class="w-full px-4 py-3.5 rounded-xl bg-black/60 border border-white/15 text-white text-lg font-semibold focus:outline-none focus:border-emom-lime" placeholder="e.g. 175">
+                                </div>
+                                <div id="height-ft-wrap" class="hidden grid grid-cols-2 gap-3">
+                                    <input type="number" id="ai-height-ft" min="3" max="8" step="1" value="5" oninput="syncHeightFromFt()"
+                                           class="w-full px-4 py-3.5 rounded-xl bg-black/60 border border-white/15 text-white text-lg font-semibold focus:outline-none focus:border-emom-lime" placeholder="Feet">
+                                    <input type="number" id="ai-height-in" min="0" max="11" step="1" value="9" oninput="syncHeightFromFt()"
+                                           class="w-full px-4 py-3.5 rounded-xl bg-black/60 border border-white/15 text-white text-lg font-semibold focus:outline-none focus:border-emom-lime" placeholder="Inches">
+                                </div>
+                                <p id="height-conversion-hint" class="text-[11px] text-gray-400 mt-2">Equivalent: 5 ft 9 in (175.0 cm)</p>
+                            </div>
+                        </div>
+
+                        <!-- 3. BODY TYPE -->
+                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-emom-lime">3. Body Type</span>
+                                <span class="text-[11px] text-gray-400">Used as context only—never determines nutrition alone</span>
+                            </div>
+                            <input type="hidden" id="ai-body-type" value="Mesomorph">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <button type="button" onclick="selectBodyType('Ectomorph')" data-body="Ectomorph"
+                                        class="body-type-btn rounded-xl border border-white/15 bg-black/40 p-4 text-left hover:border-emom-lime/60 transition-all">
+                                    <p class="font-display font-bold text-white text-sm">Ectomorph</p>
+                                    <p class="text-[11px] text-gray-400 mt-1">Lean frame, typically narrower shoulders &amp; hips</p>
+                                </button>
+                                <button type="button" onclick="selectBodyType('Mesomorph')" data-body="Mesomorph"
+                                        class="body-type-btn active-body rounded-xl border border-emom-lime bg-emom-lime/10 p-4 text-left transition-all">
+                                    <p class="font-display font-bold text-white text-sm">Mesomorph</p>
+                                    <p class="text-[11px] text-gray-400 mt-1">Medium, athletic build with balanced proportions</p>
+                                </button>
+                                <button type="button" onclick="selectBodyType('Endomorph')" data-body="Endomorph"
+                                        class="body-type-btn rounded-xl border border-white/15 bg-black/40 p-4 text-left hover:border-emom-lime/60 transition-all">
+                                    <p class="font-display font-bold text-white text-sm">Endomorph</p>
+                                    <p class="text-[11px] text-gray-400 mt-1">Broader frame, naturally solid &amp; strong structure</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 4. WEIGHT GOAL – CURRENT WEIGHT TO TARGET WEIGHT (OPTIONAL) -->
+                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                <span class="text-xs font-bold uppercase tracking-wider text-emom-lime">4. Weight Goal (Optional)</span>
+                                <span id="goal-category-badge" class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold uppercase tracking-wider text-gray-200">
+                                    Weight Maintenance
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label for="ai-goal-current" class="block text-[11px] uppercase tracking-wider text-gray-400 mb-1.5">Current Weight (KG)</label>
+                                    <input type="number" id="ai-goal-current" readonly value="72"
+                                           class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-gray-300 font-semibold text-sm cursor-not-allowed">
+                                </div>
+                                <div>
+                                    <label for="ai-target-weight" class="block text-[11px] uppercase tracking-wider text-gray-400 mb-1.5">Target Weight (KG) — Leave blank to skip</label>
+                                    <input type="number" id="ai-target-weight" min="25" max="250" step="0.1" placeholder="Optional" oninput="syncWeightGoal()"
+                                           class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white font-semibold text-sm focus:outline-none focus:border-emom-lime">
+                                </div>
+                            </div>
+
+                            <!-- Goal Direction Selector -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
+                                <label class="flex items-center gap-2 p-3 rounded-xl bg-black/40 border border-white/10 cursor-pointer text-xs text-gray-200 hover:border-emom-lime/40">
+                                    <input type="radio" name="ai-goal-dir" value="maintain" checked onchange="syncWeightGoal()" class="accent-[#7CFF3B]">
+                                    <span>Maintain current weight</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-3 rounded-xl bg-black/40 border border-white/10 cursor-pointer text-xs text-gray-200 hover:border-emom-lime/40">
+                                    <input type="radio" name="ai-goal-dir" value="higher" onchange="syncWeightGoal()" class="accent-[#7CFF3B]">
+                                    <span>Work towards a higher weight</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-3 rounded-xl bg-black/40 border border-white/10 cursor-pointer text-xs text-gray-200 hover:border-emom-lime/40">
+                                    <input type="radio" name="ai-goal-dir" value="lower" onchange="syncWeightGoal()" class="accent-[#7CFF3B]">
+                                    <span>Work towards a lower weight</span>
+                                </label>
+                            </div>
+
+                            <p id="weight-diff-display" class="text-xs text-gray-300 bg-black/30 rounded-xl px-4 py-2.5 border border-white/5">
+                                Current: <strong class="text-white">72 KG</strong> &rarr; Target: <strong class="text-gray-400">Not specified (Maintenance)</strong>
+                            </p>
+                        </div>
+
+                        <!-- OPTIONAL PERSONALISATION -->
+                        <details class="rounded-2xl bg-white/[0.02] border border-white/10 group" open>
+                            <summary class="flex items-center justify-between p-5 cursor-pointer list-none text-xs font-bold uppercase tracking-wider text-gray-200">
+                                <span><i class="fa-solid fa-sliders text-emom-lime mr-2"></i> Optional Personalisation</span>
+                                <i class="fa-solid fa-chevron-down text-emom-lime text-xs transition-transform duration-300 group-open:rotate-180"></i>
+                            </summary>
+                            <div class="px-5 pb-6 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-white/5">
+                                <div>
+                                    <label for="ai-name" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Your Name</label>
+                                    <input type="text" id="ai-name" placeholder="e.g. Arjun" class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-white focus:outline-none focus:border-emom-lime text-sm">
+                                </div>
+                                <div>
+                                    <label for="ai-phone" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Phone (Optional)</label>
+                                    <input type="tel" id="ai-phone" placeholder="10-digit mobile" class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-white focus:outline-none focus:border-emom-lime text-sm">
+                                </div>
+                                <div>
+                                    <label for="ai-age" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Age (Years)</label>
+                                    <input type="number" id="ai-age" min="10" max="90" value="26" class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-white focus:outline-none focus:border-emom-lime text-sm">
+                                </div>
+                                <div>
+                                    <label for="ai-activity" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Activity Level</label>
+                                    <select id="ai-activity" class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/15 text-white focus:outline-none focus:border-emom-lime text-sm">
+                                        <option value="1.2">Sedentary (Desk job, little exercise)</option>
+                                        <option value="1.375">Lightly Active (1–3 days/week)</option>
+                                        <option value="1.55" selected>Moderately Active (3–5 days/week)</option>
+                                        <option value="1.725">Very Active (6–7 days/week)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="ai-fitness-goal" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Fitness Focus</label>
+                                    <select id="ai-fitness-goal" class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/15 text-white focus:outline-none focus:border-emom-lime text-sm">
+                                        <option value="General Fitness &amp; Health">General Fitness &amp; Health</option>
+                                        <option value="Strength &amp; Muscle Building">Strength &amp; Muscle Building</option>
+                                        <option value="Endurance &amp; Conditioning">Endurance &amp; Conditioning</option>
+                                        <option value="Mobility &amp; Recovery">Mobility &amp; Recovery</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="ai-diet" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Dietary Preference</label>
+                                    <select id="ai-diet" class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/15 text-white focus:outline-none focus:border-emom-lime text-sm">
+                                        <option value="Balanced / No Preference">Balanced / No Preference</option>
+                                        <option value="Vegetarian">Vegetarian</option>
+                                        <option value="Eggetarian">Eggetarian</option>
+                                        <option value="Non-Vegetarian">Non-Vegetarian</option>
+                                        <option value="Vegan">Vegan</option>
+                                    </select>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label for="ai-routine" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Preferred Workout Routine</label>
+                                    <input type="text" id="ai-routine" placeholder="e.g. Strength training 4x/week + Yoga on weekends" class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-white focus:outline-none focus:border-emom-lime text-sm">
+                                </div>
+                            </div>
+                        </details>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-emom-lime text-black font-bold text-xs uppercase tracking-widest hover:bg-white transition-all shadow-lg shadow-emom-lime/15">
+                            Generate My EMOM AI Plan
+                        </button>
+                    </form>
+
+                    <!-- AI Output Container -->
+                    <div id="ai-result" class="hidden mt-8 pt-8 border-t border-white/10">
+                        <div id="ai-minor-notice" class="hidden mb-6 rounded-2xl bg-emom-lime/10 border border-emom-lime/30 p-5 text-sm text-gray-200 leading-relaxed">
+                            <p class="font-bold text-emom-lime mb-1"><i class="fa-solid fa-heart-pulse mr-2"></i>Healthy Growth Guidance (Under 18)</p>
+                            <p>Because you are under 18, EMOM AI does <strong>not</strong> generate calorie-restricted weight-loss plans or target-weight prescriptions. Focus on balanced whole-food nutrition, regular movement, quality sleep, and consulting a qualified coach or healthcare professional for personalised support.</p>
+                        </div>
+
+                        <div id="ai-metrics-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+                            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 text-center">
+                                <p class="text-[11px] uppercase tracking-wider text-gray-400">BMI</p>
+                                <p id="res-bmi" class="font-display text-2xl font-bold text-white mt-1">--</p>
+                            </div>
+                            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 text-center">
+                                <p class="text-[11px] uppercase tracking-wider text-gray-400">Daily kcal</p>
+                                <p id="res-kcal" class="font-display text-2xl font-bold text-emom-lime mt-1">--</p>
+                            </div>
+                            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 text-center">
+                                <p class="text-[11px] uppercase tracking-wider text-gray-400">Protein</p>
+                                <p id="res-protein" class="font-display text-2xl font-bold text-emom-gold mt-1">--</p>
+                            </div>
+                            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 text-center">
+                                <p class="text-[11px] uppercase tracking-wider text-gray-400">Carbs / Fat</p>
+                                <p id="res-cf" class="font-display text-lg font-bold text-white mt-2">--</p>
+                            </div>
+                        </div>
+
+                        <p id="ai-summary-note" class="text-xs text-gray-300 leading-relaxed mb-6 rounded-2xl bg-black/40 border border-white/10 p-4"></p>
+
+                        <a id="ai-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-emom-gold text-black font-bold text-xs uppercase tracking-widest hover:bg-white transition-all">
+                            <i class="fa-brands fa-whatsapp text-base"></i> Send My EMOM AI Result to Coach
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 6: LOCATION, ENQUIRY & FAQ (SCENE 5) ================= -->
+        <section id="tab-location" data-scene-target="5" class="relative py-24 border-t border-white/5">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-emom-gold/10 border border-emom-gold/30 text-emom-gold text-xs font-bold uppercase tracking-widest mb-4">
+                        Visit Us
+                    </span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-white mb-4">Location &amp; Enquiries</h2>
+                    <p class="text-gray-400 text-base">Located in the heart of Jakkur, Bengaluru. Drop in or send a private enquiry.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Clickable Address Card -->
+                    <div class="glass-panel rounded-3xl p-8 border border-white/10 flex flex-col justify-between gap-6">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white flex items-center gap-2.5 mb-2">
+                                <i class="fa-solid fa-location-dot text-emom-lime"></i> Facility Address
+                            </h3>
+                            <a href="https://www.google.com/maps/search/?api=1&query=EMOM+Fitness+Jakkur+Bengaluru" target="_blank" rel="noopener noreferrer"
+                               class="block text-gray-300 hover:text-emom-lime text-sm leading-relaxed transition-colors group">
+                                No-12, MCHS, of Madhuban, KV Jayaram Rd (Jakkuru Layout),<br>
+                                Jakkur, Bengaluru, Karnataka 560064
+                                <span class="inline-flex items-center gap-1 ml-1 text-xs text-emom-lime/80 group-hover:text-emom-lime font-semibold">
+                                    (Click to open Google Maps <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>)
+                                </span>
+                            </a>
+                        </div>
+
+                        <!-- Embedded Google Map -->
+                        <div class="w-full h-56 rounded-2xl overflow-hidden border border-white/10 bg-black/40">
+                            <iframe
+                                title="EMOM Fitness Jakkur Google Map"
+                                src="https://maps.google.com/maps?q=EMOM%20Fitness%20Jakkur%20Bengaluru&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                                class="w-full h-full border-0 grayscale contrast-125 opacity-90 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
+                                <p class="text-xs uppercase tracking-wider text-gray-400 mb-1">Mon – Sat</p>
+                                <p class="font-semibold text-white">5:00 AM – 10:00 PM</p>
+                            </div>
+                            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
+                                <p class="text-xs uppercase tracking-wider text-gray-400 mb-1">Sunday</p>
+                                <p class="font-semibold text-white">7:00 AM – 12:00 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://www.google.com/maps/search/?api=1&query=EMOM+Fitness+Jakkur+Bengaluru" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 border border-white/15 text-white text-xs font-bold uppercase tracking-wider hover:bg-emom-lime hover:text-black transition-all">
+                                <i class="fa-solid fa-map-location-dot"></i> Open in Google Maps
+                            </a>
+                            <a href="https://wa.me/918618664008" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emom-gold text-black text-xs font-bold uppercase tracking-wider hover:bg-white transition-all">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> Enquire
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Private Enquiry Form Card -->
+                    <div class="glass-panel rounded-3xl p-8 border border-white/10">
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Private Consultation</h3>
+                        <p class="text-xs text-gray-400 mb-6">Your details remain private and are only visible to the EMOM admin team.</p>
+                        <form id="enquiry-form" onsubmit="submitEnquiry(event)" class="space-y-4">
+                            <input type="text" id="enq-name" required placeholder="Full Name"
+                                   class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-white text-sm focus:outline-none focus:border-emom-lime">
+                            <input type="tel" id="enq-phone" required placeholder="Mobile Number"
+                                   class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-white text-sm focus:outline-none focus:border-emom-lime">
+                            <select id="enq-interest" class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/15 text-white text-sm focus:outline-none focus:border-emom-lime">
+                                <option value="Cult Pass Elite Membership">Cult Pass Elite Membership</option>
+                                <option value="Personal Training Package">Personal Training Package</option>
+                                <option value="Facility Tour">Facility Tour</option>
+                            </select>
+                            <textarea id="enq-note" rows="3" placeholder="Any goals or questions? (Optional)"
+                                      class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-white text-sm focus:outline-none focus:border-emom-lime"></textarea>
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-emom-lime text-black font-bold text-xs uppercase tracking-widest hover:bg-white transition-all">
+                                Submit Private Enquiry
+                            </button>
+                            <p id="enq-feedback" class="hidden text-xs text-emom-lime text-center pt-1"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Admin Portal Modal -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="glass-panel rounded-3xl w-full max-w-3xl p-6 sm:p-8 border border-white/15 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeAdminModal()" aria-label="Close Admin Portal"
+                    class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 border border-white/15 text-gray-400 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Login View -->
+            <div id="admin-login-view" class="max-w-sm mx-auto py-8 text-center">
+                <div class="w-12 h-12 rounded-2xl bg-emom-lime/15 border border-emom-lime/30 text-emom-lime flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-shield-halved text-xl"></i>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-white mb-2">Admin Portal</h3>
+                <p class="text-xs text-gray-400 mb-6">Enter the admin passcode to view private client leads.</p>
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <input type="password" id="admin-pass" placeholder="Enter passcode" required
+                           class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white text-center text-sm focus:outline-none focus:border-emom-lime">
+                    <p id="admin-login-err" class="hidden text-xs text-red-400"></p>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-emom-lime text-black font-bold text-xs uppercase tracking-widest hover:bg-white transition-all">
+                        Unlock Dashboard
+                    </button>
+                </form>
+            </div>
+
+            <!-- Dashboard View -->
+            <div id="admin-dashboard-view" class="hidden">
+                <div class="flex items-center justify-between mb-6 pr-10">
+                    <div>
+                        <h3 class="font-display text-2xl font-bold text-white">Client Leads</h3>
+                        <p class="text-xs text-gray-400">Private session storage</p>
+                    </div>
+                    <button onclick="logoutAdmin()" class="px-4 py-2 rounded-full border border-white/20 text-xs font-semibold text-gray-300 hover:text-white">
+                        Sign Out
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-gray-300">
+                        <thead class="text-[11px] uppercase tracking-wider text-gray-400 border-b border-white/10">
+                            <tr>
+                                <th class="py-3 pr-4">Name</th>
+                                <th class="py-3 pr-4">Phone</th>
+                                <th class="py-3 pr-4">Email</th>
+                                <th class="py-3 pr-4">Source</th>
+                                <th class="py-3 pr-4">Note</th>
+                                <th class="py-3">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leads-tbody" class="divide-y divide-white/5"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Visitor Welcome Check-In Modal -->
+    <div id="welcome-modal" class="hidden fixed inset-0 z-[95] flex items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="glass-panel-lime rounded-3xl w-full max-w-md p-7 sm:p-8 border border-emom-lime/30 relative shadow-2xl animate-fade-up">
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-emom-lime/15 border border-emom-lime/30 text-emom-lime flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-bolt text-xl"></i>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-white">Welcome to EMOM Fitness</h3>
+                <p class="text-xs text-gray-400 mt-1.5">Enter your basic details to unlock your personalised club experience. Your data stays private with our team.</p>
+            </div>
+            <form id="welcome-form" onsubmit="submitWelcomeInfo(event)" class="space-y-4">
+                <div>
+                    <label for="wel-name" class="block text-[11px] font-semibold uppercase tracking-wider text-gray-300 mb-1">Full Name</label>
+                    <input type="text" id="wel-name" required placeholder="e.g. Rohan Sharma"
+                           class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-emom-lime">
+                </div>
+                <div>
+                    <label for="wel-phone" class="block text-[11px] font-semibold uppercase tracking-wider text-gray-300 mb-1">Phone Number</label>
+                    <input type="tel" id="wel-phone" required placeholder="10-digit mobile number"
+                           class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-emom-lime">
+                </div>
+                <div>
+                    <label for="wel-email" class="block text-[11px] font-semibold uppercase tracking-wider text-gray-300 mb-1">Email (Gmail)</label>
+                    <input type="email" id="wel-email" required placeholder="you@gmail.com"
+                           class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-emom-lime">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-emom-lime text-black font-bold text-xs uppercase tracking-widest hover:bg-white transition-all shadow-lg shadow-emom-lime/15">
+                    Continue to Website
+                </button>
+                <p id="welcome-feedback" class="hidden text-xs text-red-400 text-center"></p>
+                <p class="text-[10px] text-center text-gray-500">Protected by EMOM Fitness privacy policy. Visible only to authorised admins.</p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- Global State (Persisted in localStorage for Admin Portal) ---
+        const LEADS_STORAGE_KEY = 'emom_private_leads_v1';
+        const VISITOR_KEY = 'emom_visitor_checked_in_v1';
+        const privateLeads = JSON.parse(localStorage.getItem(LEADS_STORAGE_KEY) || '[]');
+
+        // Optional Cloud Config (paste your Firebase web config to sync across devices)
+        const EMOM_CLOUD_CONFIG = null; // e.g. { apiKey: "...", projectId: "...", appId: "..." }
+        let cloudLeadsDb = null;
+
+        // Optional Supabase Config (paste your Project URL & anon public key)
+        const EMOM_SUPABASE_CONFIG = null; // e.g. { url: "https://xxxx.supabase.co", anonKey: "eyJ..." }
+        let supabaseClient = null;
+
+        async function initCloudSync() {
+            if (!EMOM_CLOUD_CONFIG || !EMOM_CLOUD_CONFIG.apiKey || !EMOM_CLOUD_CONFIG.projectId) return;
+            try {
+                const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+                const { getFirestore, collection, addDoc, getDocs } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+                const app = initializeApp(EMOM_CLOUD_CONFIG);
+                const db = getFirestore(app);
+                cloudLeadsDb = { db, collection, addDoc, getDocs };
+                await loadCloudLeads();
+            } catch (err) {
+                console.warn('Cloud sync unavailable, using local storage:', err);
+            }
+        }
+
+        async function loadCloudLeads() {
+            if (!cloudLeadsDb) return;
+            try {
+                const snap = await cloudLeadsDb.getDocs(cloudLeadsDb.collection(cloudLeadsDb.db, 'emom_leads'));
+                const remote = snap.docs.map(d => d.data());
+                if (remote.length) {
+                    const seen = new Set(privateLeads.map(l => `${l.phone}|${l.time}`));
+                    remote.forEach(r => {
+                        const key = `${r.phone}|${r.time}`;
+                        if (!seen.has(key)) {
+                            privateLeads.unshift(r);
+                            seen.add(key);
+                        }
+                    });
+                    localStorage.setItem(LEADS_STORAGE_KEY, JSON.stringify(privateLeads));
+                }
+            } catch (err) {
+                console.warn('Failed to load cloud leads:', err);
+            }
+        }
+
+        async function saveLead(lead) {
+            const record = {
+                ...lead,
+                email: lead.email || 'Not provided',
+                time: new Date().toLocaleString()
+            };
+            privateLeads.unshift(record);
+            localStorage.setItem(LEADS_STORAGE_KEY, JSON.stringify(privateLeads));
+
+            if (cloudLeadsDb) {
+                cloudLeadsDb.addDoc(cloudLeadsDb.collection(cloudLeadsDb.db, 'emom_leads'), record).catch(() => {});
+            }
+
+            if (supabaseClient) {
+                supabaseClient.from('emom_leads').insert([record]).then(() => {}).catch(() => {});
+            }
+        }
+
+        async function initSupabaseSync() {
+            if (!EMOM_SUPABASE_CONFIG || !EMOM_SUPABASE_CONFIG.url || !EMOM_SUPABASE_CONFIG.anonKey) return;
+            try {
+                const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+                supabaseClient = createClient(EMOM_SUPABASE_CONFIG.url, EMOM_SUPABASE_CONFIG.anonKey);
+                await loadSupabaseLeads();
+            } catch (err) {
+                console.warn('Supabase sync unavailable, using local storage:', err);
+            }
+        }
+
+        async function loadSupabaseLeads() {
+            if (!supabaseClient) return;
+            try {
+                const { data, error } = await supabaseClient.from('emom_leads').select('*').limit(200);
+                if (error || !Array.isArray(data)) return;
+                const seen = new Set(privateLeads.map(l => `${l.phone}|${l.time}`));
+                data.forEach(r => {
+                    const key = `${r.phone}|${r.time}`;
+                    if (!seen.has(key)) {
+                        privateLeads.unshift(r);
+                        seen.add(key);
+                    }
+                });
+                localStorage.setItem(LEADS_STORAGE_KEY, JSON.stringify(privateLeads));
+            } catch (err) {
+                console.warn('Failed to load Supabase leads:', err);
+            }
+        }
+
+        function syncHeightFromFt() {
+            const ft = parseFloat(document.getElementById('ai-height-ft')?.value) || 0;
+            const inch = parseFloat(document.getElementById('ai-height-in')?.value) || 0;
+            const cm = (ft * 12 + inch) * 2.54;
+            if (cm > 0) {
+                const cmInput = document.getElementById('ai-height-cm');
+                const hint = document.getElementById('height-conversion-hint');
+                if (cmInput) cmInput.value = cm.toFixed(1);
+                if (hint) hint.textContent = `Equivalent: ${cm.toFixed(1)} cm (${ft} ft ${inch} in)`;
+            }
+        }
+
+        function setHeightUnit(unit) {
+            const isFt = unit === 'ft';
+            const cmWrap = document.getElementById('height-cm-wrap');
+            const ftWrap = document.getElementById('height-ft-wrap');
+            const cmBtn = document.getElementById('unit-cm-btn');
+            const ftBtn = document.getElementById('unit-ft-btn');
+
+            if (cmWrap) cmWrap.classList.toggle('hidden', isFt);
+            if (ftWrap) ftWrap.classList.toggle('hidden', !isFt);
+
+            if (cmBtn) {
+                cmBtn.classList.toggle('bg-emom-lime', !isFt);
+                cmBtn.classList.toggle('text-black', !isFt);
+                cmBtn.classList.toggle('text-gray-400', isFt);
+            }
+            if (ftBtn) {
+                ftBtn.classList.toggle('bg-emom-lime', isFt);
+                ftBtn.classList.toggle('text-black', isFt);
+                ftBtn.classList.toggle('text-gray-400', !isFt);
+            }
+
+            if (isFt) {
+                syncHeightFromCm();
+            } else {
+                syncHeightFromFt();
+            }
+        }
+
+        function selectBodyType(type) {
+            document.getElementById('ai-body-type').value = type;
+            document.querySelectorAll('.body-type-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-body') === type;
+                btn.classList.toggle('border-emom-lime', isSelected);
+                btn.classList.toggle('bg-emom-lime/10', isSelected);
+                btn.classList.toggle('border-white/15', !isSelected);
+                btn.classList.toggle('bg-black/40', !isSelected);
+            });
+        }
+
+        function syncWeightGoal() {
+            const current = parseFloat(document.getElementById('ai-weight').value);
+            const targetInput = document.getElementById('ai-target-weight').value;
+            const target = targetInput !== '' ? parseFloat(targetInput) : null;
+            const badge = document.getElementById('goal-category-badge');
+            const diffDisplay = document.getElementById('weight-diff-display');
+
+            if (!isNaN(current)) {
+                document.getElementById('ai-goal-current').value = current;
+            }
+
+            if (isNaN(current)) return;
+
+            if (target === null || isNaN(target)) {
+                badge.textContent = 'Weight Maintenance';
+                diffDisplay.innerHTML = `Current: <strong class="text-white">${current} KG</strong> &rarr; Target: <strong class="text-gray-400">Not specified (Maintenance)</strong>`;
+                return;
+            }
+
+            const diff = +(target - current).toFixed(1);
+            if (diff === 0) {
+                badge.textContent = 'Weight Maintenance';
+                diffDisplay.innerHTML = `Current: <strong class="text-white">${current} KG</strong> &rarr; Target: <strong class="text-white">${target} KG</strong> &nbsp;|&nbsp; Difference: <strong class="text-emom-lime">0 KG (Maintenance)</strong>`;
+            } else {
+                badge.textContent = 'Weight Goal Change';
+                const sign = diff > 0 ? '+' : '';
+                diffDisplay.innerHTML = `Current: <strong class="text-white">${current} KG</strong> &rarr; Target: <strong class="text-white">${target} KG</strong> &nbsp;|&nbsp; Difference: <strong class="text-emom-lime">${sign}${diff} KG</strong>`;
+            }
+        }
+
+        function calculateEmomAI(e) {
+            e.preventDefault();
+            const weightRaw = parseFloat(document.getElementById('ai-weight')?.value ?? '72');
+            const weight = Number.isFinite(weightRaw) && weightRaw > 0 ? weightRaw : 72;
+
+            const heightRaw = parseFloat(document.getElementById('ai-height-cm')?.value ?? '175');
+            const heightCm = Number.isFinite(heightRaw) && heightRaw > 0 ? heightRaw : 175;
+
+            const bodyType = document.getElementById('ai-body-type')?.value || 'Mesomorph';
+            const targetVal = document.getElementById('ai-target-weight')?.value ?? '';
+            const targetWeight = targetVal !== '' ? parseFloat(targetVal) : null;
+            const goalDir = document.querySelector('input[name="ai-goal-dir"]:checked')?.value || 'maintain';
+
+            const name = document.getElementById('ai-name')?.value.trim() || 'Guest';
+            const phone = document.getElementById('ai-phone')?.value.trim() || '';
+            const ageRaw = parseInt(document.getElementById('ai-age')?.value ?? '26', 10);
+            const age = Number.isFinite(ageRaw) && ageRaw > 0 ? ageRaw : 26;
+            const activityRaw = parseFloat(document.getElementById('ai-activity')?.value ?? '1.55');
+            const activity = Number.isFinite(activityRaw) && activityRaw > 0 ? activityRaw : 1.55;
+            const fitnessFocus = document.getElementById('ai-fitness-goal')?.value || 'General Fitness & Health';
+            const diet = document.getElementById('ai-diet')?.value || 'Balanced / No Preference';
+            const routine = document.getElementById('ai-routine')?.value.trim() || '';
+
+            const isMinor = age < 18;
+            const resultEl = document.getElementById('ai-result');
+            const minorNotice = document.getElementById('ai-minor-notice');
+            const metricsGrid = document.getElementById('ai-metrics-grid');
+            const summaryNote = document.getElementById('ai-summary-note');
+            const waBtn = document.getElementById('ai-wa-btn');
+
+            if (resultEl) resultEl.classList.remove('hidden');
+
+            const goalLabel = goalDir === 'higher' ? 'Work towards a higher weight' : goalDir === 'lower' ? 'Work towards a lower weight' : 'Maintain current weight';
+            const targetStr = targetWeight !== null && Number.isFinite(targetWeight) ? `${weight} KG -> ${targetWeight} KG` : `${weight} KG (Maintenance)`;
+
+            if (isMinor) {
+                if (minorNotice) minorNotice.classList.remove('hidden');
+                if (metricsGrid) metricsGrid.classList.add('hidden');
+                if (summaryNote) {
+                    summaryNote.innerHTML = `<strong>Profile:</strong> ${escapeHtml(bodyType)} | <strong>Focus:</strong> ${escapeHtml(fitnessFocus)} | <strong>Diet:</strong> ${escapeHtml(diet)}. Speak with an EMOM coach or healthcare professional for age-appropriate guidance.`;
+                }
+                const msg = `Hello EMOM Fitness! I used EMOM AI (Under 18 profile).%0AName: ${encodeURIComponent(name)}%0AHeight: ${heightCm} cm%0ABody Type: ${encodeURIComponent(bodyType)}%0AFocus: ${encodeURIComponent(fitnessFocus)}`;
+                if (waBtn) waBtn.href = `https://wa.me/918618664008?text=${msg}`;
+                saveLead({ name, phone, source: 'EMOM AI (Under 18)', note: `${bodyType}, ${fitnessFocus}` }).catch(console.error);
+                return;
+            }
+
+            if (minorNotice) minorNotice.classList.add('hidden');
+            if (metricsGrid) metricsGrid.classList.remove('hidden');
+
+            const hM = heightCm / 100;
+            const bmi = (weight / (hM * hM)).toFixed(1);
+            const bmr = 10 * weight + 6.25 * heightCm - 5 * age + 5;
+            const tdee = bmr * activity;
+
+            // Gentle, sustainable adjustments (never extreme)
+            let targetKcal = Math.round(tdee);
+            if (goalDir === 'lower') targetKcal = Math.round(Math.max(1200, tdee - 300));
+            if (goalDir === 'higher') targetKcal = Math.round(tdee + 250);
+
+            const protein = Math.round(weight * 1.6);
+            const fat = Math.round((targetKcal * 0.25) / 9);
+            const carbs = Math.max(50, Math.round((targetKcal - protein * 4 - fat * 9) / 4));
+
+            const resBmi = document.getElementById('res-bmi');
+            const resKcal = document.getElementById('res-kcal');
+            const resProtein = document.getElementById('res-protein');
+            const resCf = document.getElementById('res-cf');
+            if (resBmi) resBmi.textContent = bmi;
+            if (resKcal) resKcal.textContent = String(targetKcal);
+            if (resProtein) resProtein.textContent = `${protein}g`;
+            if (resCf) resCf.textContent = `${carbs}g / ${fat}g`;
+
+            if (summaryNote) {
+                summaryNote.innerHTML = `<strong>Goal:</strong> ${escapeHtml(goalLabel)} (${escapeHtml(targetStr)}) &nbsp;|&nbsp; <strong>Body Type:</strong> ${escapeHtml(bodyType)} (context only) &nbsp;|&nbsp; <strong>Diet:</strong> ${escapeHtml(diet)} &nbsp;|&nbsp; <strong>Focus:</strong> ${escapeHtml(fitnessFocus)}${routine ? ` &nbsp;|&nbsp; <strong>Routine:</strong> ${escapeHtml(routine)}` : ''}. <span class="text-gray-400">Estimates favour steady, sustainable habits rather than rapid changes.</span>`;
+            }
+
+            const msg = `Hello EMOM Fitness! I used EMOM AI.%0AName: ${encodeURIComponent(name)}%0AWeight: ${encodeURIComponent(targetStr)}%0AHeight: ${heightCm} cm%0ABody Type: ${encodeURIComponent(bodyType)}%0AGoal: ${encodeURIComponent(goalLabel)}%0ADaily Estimate: ${targetKcal} kcal (P:${protein}g / C:${carbs}g / F:${fat}g)%0ADiet: ${encodeURIComponent(diet)}`;
+            if (waBtn) waBtn.href = `https://wa.me/918618664008?text=${msg}`;
+
+            saveLead({
+                name, phone, source: `EMOM AI (${goalLabel})`,
+                note: `Diet: ${diet} | ${targetStr} | ${targetKcal} kcal | ${bodyType}`
+            }).catch(console.error);
+        }
+
+        // Navigate to the requested single-page section.
+        function switchTab(tab) {
+            const target = document.getElementById(`tab-${tab}`);
+            if (!target) {
+                console.warn(`EMOM navigation target not found: tab-${tab}`);
+                return;
+            }
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.querySelectorAll('.nav-tab').forEach(button => {
+                const active = button.dataset.tab === tab;
+                button.classList.toggle('active-tab', active);
+                button.setAttribute('aria-current', active ? 'page' : 'false');
+            });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            icon.className = isHidden ? 'fa-solid fa-xmark text-sm' : 'fa-solid fa-bars text-sm';
+        }
+
+        // --- Scroll-Triggered Cutscene Engine ---
+        function initCutscenes() {
+            const slides = document.querySelectorAll('.cutscene-slide');
+            const sections = document.querySelectorAll('[data-scene-target]');
+            const hudIdx = document.getElementById('hud-scene-index');
+            const hudLabel = document.getElementById('hud-scene-label');
+            const sceneLabels = ['ARRIVAL', 'STRENGTH', 'POWER', 'PERFORMANCE', 'COACHING', 'CONDITIONING'];
+            const totalScenes = slides.length;
+            let currentScene = 0;
+
+            function setScene(idx) {
+                currentScene = ((idx % totalScenes) + totalScenes) % totalScenes;
+                slides.forEach(s => s.classList.toggle('active', parseInt(s.getAttribute('data-scene'), 10) === currentScene));
+                if (hudIdx && hudLabel) {
+                    const num = String(currentScene + 1).padStart(2, '0');
+                    const tot = String(totalScenes).padStart(2, '0');
+                    hudIdx.textContent = `SCENE ${num} / ${tot}`;
+                    hudLabel.textContent = sceneLabels[currentScene] || 'EMOM';
+                }
+            }
+
+            // Smoothly map total scroll progress across all 12 professional scenes
+            let scrollTicking = false;
+            window.addEventListener('scroll', () => {
+                if (!scrollTicking) {
+                    window.requestAnimationFrame(() => {
+                        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                        const progress = Math.min(0.999, Math.max(0, window.scrollY / maxScroll));
+                        const idx = Math.floor(progress * totalScenes);
+                        if (idx !== currentScene) setScene(idx);
+                        scrollTicking = false;
+                    });
+                    scrollTicking = true;
+                }
+            }, { passive: true });
+
+            // Keep nav tabs synced with visible section
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id.replace('tab-', '');
+                        document.querySelectorAll('.nav-tab').forEach(btn => {
+                            btn.classList.toggle('active-tab', btn.getAttribute('data-tab') === id);
+                        });
+                    }
+                });
+            }, { threshold: 0.35 });
+
+            sections.forEach(sec => observer.observe(sec));
+        }
+
+        // --- 3D Tilt Cards ---
+        function initTiltCards() {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -5;
+                    const rotateY = ((x - centerX) / centerX) * 5;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+                });
+            });
+        }
+
+        // --- Private Enquiry Form ---
+        function submitEnquiry(e) {
+            e.preventDefault();
+            const name = document.getElementById('enq-name').value.trim();
+            const phone = document.getElementById('enq-phone').value.trim();
+            const interest = document.getElementById('enq-interest').value;
+            const note = document.getElementById('enq-note').value.trim();
+
+            saveLead({
+                name,
+                phone,
+                source: `Enquiry (${interest})`,
+                note: note || 'Private consultation request'
+            });
+
+            const feedback = document.getElementById('enq-feedback');
+            if (feedback) {
+                feedback.textContent = 'Thank you. Your private enquiry has been recorded.';
+                feedback.classList.remove('hidden');
+            }
+            document.getElementById('enquiry-form')?.reset();
+        }
+
+        // --- Visitor Welcome Check-in (Remember Device via localStorage + 1-Year Cookie) ---
+        function hasDeviceCookie() {
+            return document.cookie.split('; ').some(row => row.startsWith('emom_device_verified=1'));
+        }
+        function setDeviceCookie() {
+            const maxAge = 60 * 60 * 24 * 365; // 1 year
+            document.cookie = `emom_device_verified=1; max-age=${maxAge}; path=/; SameSite=Lax`;
+        }
+        function checkWelcomeModal() {
+            const isRemembered = localStorage.getItem(VISITOR_KEY) || hasDeviceCookie();
+            if (!isRemembered) {
+                setTimeout(() => {
+                    document.getElementById('welcome-modal')?.classList.remove('hidden');
+                }, 400);
+            }
+        }
+        async function submitWelcomeInfo(e) {
+            e.preventDefault();
+            const name = document.getElementById('wel-name').value.trim();
+            const phone = document.getElementById('wel-phone').value.trim();
+            const email = document.getElementById('wel-email').value.trim();
+            const feedback = document.getElementById('welcome-feedback');
+
+            try {
+                await saveLead({ name, phone, email, source: 'Website Check-In', note: 'Visited EMOM website' });
+            } catch (error) {
+                if (feedback) {
+                    feedback.textContent = 'We could not save your check-in. Please try again.';
+                    feedback.classList.remove('hidden');
+                }
+                return;
+            }
+            if (feedback) feedback.classList.add('hidden');
+            localStorage.setItem(VISITOR_KEY, JSON.stringify({ name, phone, email, verifiedAt: Date.now() }));
+            setDeviceCookie();
+            document.getElementById('welcome-modal')?.classList.add('hidden');
+        }
+
+        // --- Admin Portal ---
+        function openAdminModal() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+        }
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById('admin-pass').value;
+            const err = document.getElementById('admin-login-err');
+            if (pass === 'emom2026') {
+                err.classList.add('hidden');
+                document.getElementById('admin-login-view').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                renderLeads();
+            } else {
+                err.textContent = 'Incorrect passcode. (Demo passcode: emom2026)';
+                err.classList.remove('hidden');
+            }
+        }
+        function logoutAdmin() {
+            document.getElementById('admin-pass').value = '';
+            document.getElementById('admin-dashboard-view').classList.add('hidden');
+            document.getElementById('admin-login-view').classList.remove('hidden');
+        }
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+        function renderLeads() {
+            const tbody = document.getElementById('leads-tbody');
+            if (!privateLeads.length) {
+                tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-gray-500">No leads submitted yet.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = privateLeads.map(l => `
+                <tr>
+                    <td class="py-3 pr-4 font-semibold text-white">${escapeHtml(l.name)}</td>
+                    <td class="py-3 pr-4">${escapeHtml(l.phone)}</td>
+                    <td class="py-3 pr-4 text-gray-300">${escapeHtml(l.email || 'Not provided')}</td>
+                    <td class="py-3 pr-4 text-emom-gold">${escapeHtml(l.source)}</td>
+                    <td class="py-3 pr-4 text-gray-400">${escapeHtml(l.note)}</td>
+                    <td class="py-3 whitespace-nowrap">
+                        <a href="https://wa.me/91${String(l.phone || '').replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer" class="text-emom-lime hover:underline">WhatsApp</a>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // --- Initialize on Load ---
+        window.addEventListener('DOMContentLoaded', () => {
+            initCutscenes();
+            initTiltCards();
+            checkWelcomeModal();
+            initCloudSync();
+            initSupabaseSync();
+        });
+    </script>
+</body>
+</html>
